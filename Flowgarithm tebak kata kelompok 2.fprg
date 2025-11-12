@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Game Tebak Kata"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value="Game tebak kata dengan nested loop dan random clue"/>
+        <attribute name="saved" value="2025-11-04 08:31:09 PM"/>
+        <attribute name="created" value="2025-11-04 01:00:00 PM"/>
+        <attribute name="edited" value="2025-11-04 01:00:00 PM"/>
+        <attribute name="edited" value="TGVub3ZvO0xBUFRPUC1GVElDQzNUNDsyMDI1LTExLTA0OzA4OjMxOjA5IFBNOzE7MzA3Mg=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="skor, totalsoal, nomorsoal, attempt, panjang, posisiclue, i" type="Integer" array="False" size=""/>
+            <declare name="soal, jawaban, tebakan, clue" type="String" array="False" size=""/>
+            <declare name="soallist, jawabanlist" type="String" array="True" size="8"/>
+            <declare name="benar" type="Boolean" array="False" size=""/>
+            <declare name="persentase" type="Real" array="False" size=""/>
+            <comment text="Inisialisasi data soal"/>
+            <assign variable="soallist[0]" expression="&quot;Apa yang bisa terbang tapi bukan burung?&quot;"/>
+            <assign variable="jawabanlist[0]" expression="&quot;pesawat&quot;"/>
+            <assign variable="soallist[1]" expression="&quot;Apa yang selalu basah meski tugasnya mengeringkan?&quot;"/>
+            <assign variable="jawabanlist[1]" expression="&quot;handuk&quot;"/>
+            <assign variable="soallist[2]" expression="&quot;Apa yang punya gigi tapi tidak bisa makan?&quot;"/>
+            <assign variable="jawabanlist[2]" expression="&quot;sisir&quot;"/>
+            <assign variable="soallist[3]" expression="&quot;Apa yang bisa naik tapi tidak pernah turun?&quot;"/>
+            <assign variable="jawabanlist[3]" expression="&quot;umur&quot;"/>
+            <assign variable="soallist[4]" expression="&quot;Apa yang bisa pecah tapi tidak bisa disentuh?&quot;"/>
+            <assign variable="jawabanlist[4]" expression="&quot;rekor&quot;"/>
+            <assign variable="soallist[5]" expression="&quot;Apa yang punya leher tapi tidak punya kepala?&quot;"/>
+            <assign variable="jawabanlist[5]" expression="&quot;botol&quot;"/>
+            <assign variable="soallist[6]" expression="&quot;Apa yang bisa berlari tapi tidak punya kaki?&quot;"/>
+            <assign variable="jawabanlist[6]" expression="&quot;air&quot;"/>
+            <assign variable="soallist[7]" expression="&quot;Apa yang punya mata tapi tidak bisa melihat?&quot;"/>
+            <assign variable="jawabanlist[7]" expression="&quot;jarum&quot;"/>
+            <output expression="&quot;========================================&quot;" newline="True"/>
+            <output expression="&quot;SELAMAT DATANG DI GAME TEBAK KATA!&quot;" newline="True"/>
+            <output expression="&quot;========================================&quot;" newline="True"/>
+            <output expression="&quot;Aturan: Setiap soal punya 3 kesempatan&quot;" newline="True"/>
+            <output expression="&quot;Clue huruf akan diberikan secara acak&quot;" newline="True"/>
+            <output expression="&quot;========================================&quot;" newline="True"/>
+            <assign variable="skor" expression="0"/>
+            <assign variable="totalsoal" expression="8"/>
+            <comment text="NESTED LOOP LEVEL 1: Loop untuk setiap soal"/>
+            <for variable="nomorsoal" start="0" end="totalsoal - 1" direction="inc" step="1">
+                <output expression="&quot;&quot;" newline="True"/>
+                <output expression="&quot;========================================&quot;" newline="True"/>
+                <output expression="&quot;SOAL &quot; &amp; (nomorsoal + 1) &amp; &quot; dari &quot; &amp; totalsoal" newline="True"/>
+                <output expression="&quot;========================================&quot;" newline="True"/>
+                <assign variable="soal" expression="soallist[nomorsoal]"/>
+                <assign variable="jawaban" expression="jawabanlist[nomorsoal]"/>
+                <output expression="soal" newline="True"/>
+                <comment text="Generate clue dengan random posisi"/>
+                <call expression="berikanclue(jawaban)"/>
+                <assign variable="clue" expression="berikanclue(jawaban)"/>
+                <output expression="&quot;Clue: &quot; &amp; clue" newline="True"/>
+                <output expression="&quot;Jumlah huruf: &quot; &amp; Len(jawaban)" newline="True"/>
+                <assign variable="benar" expression="False"/>
+                <comment text="NESTED LOOP LEVEL 2: Loop untuk 3 kesempatan"/>
+                <assign variable="attempt" expression="1"/>
+                <while expression="attempt &lt;= 3 &amp;&amp; benar == False">
+                    <output expression="&quot;&quot;" newline="True"/>
+                    <output expression="&quot;--- Kesempatan &quot; &amp; attempt &amp; &quot;/3 ---&quot;" newline="True"/>
+                    <output expression="&quot;Jawaban Anda: &quot;" newline="False"/>
+                    <input variable="tebakan"/>
+                    <assign variable="tebakan" expression="(tebakan)"/>
+                    <if expression="tebakan == jawaban">
+                        <then>
+                            <output expression="&quot;BENAR! Hebat sekali!&quot;" newline="True"/>
+                            <assign variable="skor" expression="skor + 1"/>
+                            <assign variable="benar" expression="True"/>
+                            <output expression="&quot;Point +1&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="attempt &lt; 3">
+                                <then>
+                                    <output expression="&quot;SALAH! Coba lagi...&quot;" newline="True"/>
+                                    <comment text="Berikan clue baru"/>
+                                    <assign variable="clue" expression="berikanclue(jawaban)"/>
+                                    <output expression="&quot;Clue baru: &quot; &amp; clue" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;SALAH! Jawaban yang benar: &quot; &amp; jawaban" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                    <assign variable="attempt" expression="attempt + 1"/>
+                </while>
+            </for>
+            <comment text="Hasil akhir"/>
+            <output expression="&quot;&quot;" newline="True"/>
+            <output expression="&quot;========================================&quot;" newline="True"/>
+            <output expression="&quot;PERMAINAN SELESAI!&quot;" newline="True"/>
+            <output expression="&quot;========================================&quot;" newline="True"/>
+            <output expression="&quot;Skor Anda: &quot; &amp; skor &amp; &quot;/&quot; &amp; totalsoal" newline="True"/>
+            <assign variable="persentase" expression="(skor / totalsoal) * 100"/>
+            <output expression="&quot;Persentase: &quot; &amp; persentase &amp; &quot;%&quot;" newline="True"/>
+            <if expression="persentase == 100">
+                <then>
+                    <output expression="&quot;SEMPURNA! Anda Jenius!&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="persentase &gt;= 75">
+                        <then>
+                            <output expression="&quot;BAGUS! Anda Sangat Pintar!&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="persentase &gt;= 50">
+                                <then>
+                                    <output expression="&quot;LUMAYAN! Anda Cukup Pintar!&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;SEMANGAT! Coba lagi ya!&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;========================================&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="berikanclue" type="String" variable="result">
+        <parameters>
+            <parameter name="jawaban" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="panjang, posisiclue, i, posisitengah" type="Integer" array="False" size=""/>
+            <declare name="cluearr" type="String" array="True" size="20"/>
+            <declare name="result" type="String" array="False" size=""/>
+            <assign variable="panjang" expression="Len(jawaban)"/>
+            <comment text="Inisialisasi clue dengan underscore"/>
+            <for variable="i" start="0" end="panjang - 1" direction="inc" step="1">
+                <assign variable="cluearr[i]" expression="&quot;_&quot;"/>
+            </for>
+            <comment text="Random posisi: 0=depan, 1=tengah, 2=belakang"/>
+            <assign variable="posisiclue" expression="Random(3)"/>
+            <if expression="posisiclue == 0">
+                <then>
+                    <comment text="Huruf depan"/>
+                    <assign variable="cluearr[0]" expression="Char(jawaban, 0)"/>
+                </then>
+                <else>
+                    <if expression="posisiclue == 1">
+                        <then>
+                            <comment text="Huruf tengah"/>
+                            <assign variable="posisitengah" expression="panjang / 2"/>
+                            <assign variable="cluearr[posisitengah]" expression="Char(jawaban, posisitengah)"/>
+                        </then>
+                        <else>
+                            <comment text="Huruf belakang"/>
+                            <assign variable="cluearr[panjang - 1]" expression="Char(jawaban, panjang - 1)"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <comment text="Gabungkan array menjadi string dengan spasi"/>
+            <assign variable="result" expression="&quot;&quot;"/>
+            <for variable="i" start="0" end="panjang - 1" direction="inc" step="1">
+                <assign variable="result" expression="result &amp; cluearr[i]"/>
+                <if expression="i &lt; panjang - 1">
+                    <then>
+                        <assign variable="result" expression="result &amp; &quot; &quot;"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
